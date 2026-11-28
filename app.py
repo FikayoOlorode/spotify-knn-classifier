@@ -543,14 +543,14 @@ HTML_TEMPLATE = """
       {
         pill: "2. Genre Overlap",
         badge: "Step 2 • Why Acoustic Overlaps",
-        text: "Switch to Coffee-Shop Acoustic. Notice the mystery dot sits right between Classical (blue) and Hip-Hop (amber)—explaining why Acoustic had our lowest F1 score (0.59).",
-        action: () => { setControls("7", "euclidean", true); applyPreset("acoustic"); }
+        text: "Coffee-Shop Acoustic with danceability lowered to 0.30. One small change flips the vote to Classical, 4 to 3. Acoustic sits between genres, which is why it had our lowest F1 score (0.59).",
+        action: () => { setControls("7", "euclidean", true); applyPreset("acoustic", { danceability: 0.30 }); }
       },
       {
         pill: "3. Overfitting (K=1)",
         badge: "Step 3 • Effect of K",
-        text: "Drop K from 7 down to K = 1. Now a single noisy neighbor decides the entire genre—demonstrating overfitting compared to our cross-validated optimal K = 7.",
-        action: () => { setControls("1", "euclidean", true); applyPreset("acoustic"); }
+        text: "Heavy Gym Metal with energy 0.80, at K = 1. A single neighbor decides, and it says Hip-Hop. Set K back to 7 and the crowd says Metal, 6 to 1. That is overfitting.",
+        action: () => { setControls("1", "euclidean", true); applyPreset("metal", { energy: 0.80 }); }
       },
       {
         pill: "4. Distance Metric",
@@ -638,8 +638,8 @@ HTML_TEMPLATE = """
       `).join("");
     }
 
-    function applyPreset(name) {
-      const p = PRESETS[name];
+    function applyPreset(name, overrides = {}) {
+      const p = { ...PRESETS[name], ...overrides };
       for (const [k, v] of Object.entries(p)) {
         document.getElementById(`inp_${k}`).value = v;
         document.getElementById(`val_${k}`).innerText = v;
