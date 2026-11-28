@@ -1,10 +1,10 @@
 # Spotify KNN Genre Classifier
 
-An end-to-end machine learning project and interactive **Flask** web application demonstrating **K-Nearest Neighbors (KNN)** classification on real Spotify audio features. Built as an undergraduate machine learning group showcase to visualize how distance metrics, feature scaling, and neighborhood size ($K$) affect classification performance.
+An end-to-end machine learning project and interactive **Flask** web application demonstrating **K-Nearest Neighbors (KNN)** classification on real Spotify audio features. Built as an undergraduate machine learning group project to show how distance metrics, feature scaling, and neighborhood size ($K$) affect classification performance.
 
 ## Overview
 
-Given eight numeric audio features from a song (`danceability`, `energy`, `loudness`, `speechiness`, `acousticness`, `instrumentalness`, `valence`, and `tempo`), the model classifies tracks into four distinct genres:
+The model uses eight numeric audio features of a song: `danceability`, `energy`, `loudness`, `speechiness`, `acousticness`, `instrumentalness`, `valence` and `tempo`. It classifies each track into one of four genres:
 - **Classical**
 - **Hip-Hop**
 - **Acoustic**
@@ -12,14 +12,14 @@ Given eight numeric audio features from a song (`danceability`, `energy`, `loudn
 
 ## Key Findings & Benchmark Results
 
-Using a balanced sample of **1,000 unique tracks** (250 per genre, deduplicated by `track_id` prior to splitting to prevent data leakage) with an 80/20 stratified train-test split:
+We use a balanced sample of **1,000 unique tracks**, 250 per genre. Duplicates are removed by `track_id` before the split, to prevent data leakage. The train-test split is 80/20 and stratified:
 
 | Experiment Configuration | Accuracy | Key Takeaway |
 | :--- | :---: | :--- |
-| **Unscaled KNN ($K=5$, Euclidean)** | `55.5%` | Raw `tempo` (40–210 BPM) and `loudness` (-40 to 0 dB) dominate distance calculations and drown out `0–1` features. |
+| **Unscaled KNN ($K=5$, Euclidean)** | `55.5%` | Raw `tempo` (48–214 BPM) and `loudness` (-41 to -1.4 dB) dominate distance calculations and drown out `0–1` features. |
 | **StandardScaled KNN ($K=5$, Euclidean)** | `75.0%` | Standardizing features ($\mu = 0, \sigma = 1$) yields a **+19.5 percentage point** accuracy jump. |
 | **5-Fold Cross-Validation ($K=7$, Euclidean)** | `81.6%` | Optimal odd $K$ balances overfitting ($K=1$) and boundary over-smoothing ($K=25$). |
-| **Final Held-Out Test Set ($K=7$, Euclidean)** | `76.0%` | Strong separation on **Classical** (`0.85` F1) and **Metal** (`0.83` F1); **Acoustic** (`0.59` F1) overlaps between Classical instrumentation and mid-tempo Hip-Hop. |
+| **Final Held-Out Test Set ($K=7$, Euclidean)** | `76.0%` | Strong separation on **Classical** (`0.85` F1) and **Metal** (`0.83` F1). **Acoustic** (`0.59` F1) overlaps between Classical instrumentation and mid-tempo Hip-Hop. |
 
 ## Interactive Web App Features (`app.py`)
 
@@ -42,7 +42,7 @@ spotify-knn-classifier/
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/](https://github.com/)<your-username>/spotify-knn-classifier.git
+   git clone https://github.com/FikayoOlorode/spotify-knn-classifier.git
    cd spotify-knn-classifier
    ```
 
@@ -62,7 +62,7 @@ spotify-knn-classifier/
 
 *(Optional)* To share the live demo with an audience across different networks during a presentation, expose port `5000` temporarily using Cloudflare Tunnel:
 ```bash
-cloudflared tunnel --url [http://127.0.0.1:5000](http://127.0.0.1:5000)
+cloudflared tunnel --url http://127.0.0.1:5000
 ```
 
 ## Dataset Attribution
