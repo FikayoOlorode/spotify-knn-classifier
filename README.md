@@ -1,5 +1,13 @@
 # Spotify KNN Genre Classifier
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/FikayoOlorode/spotify-knn-classifier/blob/main/spotify_knn_follow_along.ipynb)
+
+1. Click the badge above to open this project live in Google Colab
+2. In Colab, click File > Save a copy in Drive. Your work then saves to your own Drive.
+3. Run the cells from top to bottom with Shift + Enter.
+
+----
+
 An end-to-end machine learning project and interactive **Flask** web application demonstrating **K-Nearest Neighbors (KNN)** classification on real Spotify audio features. Built as an undergraduate machine learning group project to show how distance metrics, feature scaling, and neighborhood size ($K$) affect classification performance.
 
 ## Overview
